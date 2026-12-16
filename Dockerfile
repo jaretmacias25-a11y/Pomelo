@@ -1,0 +1,9 @@
+# Imagen de Pomelo: compila los archivos estáticos y sirve la aplicación con la API.
+FROM node:24-alpine
+WORKDIR /app
+COPY . .
+RUN npm run build
+ENV HOST=0.0.0.0 PORT=3000
+EXPOSE 3000
+USER node
+CMD ["node", "server/local.mjs"]

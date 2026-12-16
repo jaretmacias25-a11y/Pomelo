@@ -1,0 +1,34 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruebas:
+    name: Pruebas y compilación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pruebas automáticas
+        run: npm test
+      - name: Compilación
+        run: npm run build
+
+  publicar:
+    name: Publicar en producción
+    # Solo corre si "pruebas" termina bien y el push es a main.
+    # Vercel publica automáticamente cada cambio de la rama "produccion".
+    needs: pruebas
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actualizar la rama produccion
+        run: git push origin HEAD:refs/heads/produccion --force
