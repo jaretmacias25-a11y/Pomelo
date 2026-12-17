@@ -140,3 +140,10 @@ input[type=color] { padding:3px }
   #stats strong { font-size:16px }
   #proyectos>.line,article>.line { flex-wrap:wrap }
 }
+
+/* Alertas de presupuesto */
+.badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; white-space:nowrap }
+.badge.alerta { background:#fdf0d5; color:#8a5a00 }
+.badge.excedido { background:#f8dcd6; color:#9c4436 }
+article.alerta .track div { background:#e0a200 }
+article.excedido .track div { background:#c0392b }

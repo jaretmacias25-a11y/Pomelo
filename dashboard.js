@@ -1,5 +1,5 @@
 import { loadWorkspace, saveWorkspace } from './store.js'
-import { percentUsed } from './horas.js'
+import { percentUsed, budgetStatus } from './horas.js'
 
 const el = id => document.getElementById(id)
 const escapeHTML = text => String(text).replace(/[&<>"']/g, char => ({
@@ -82,7 +82,9 @@ function render() {
   el('projects').innerHTML = data.projects.map(p => {
     const used = total(forProject(p.id))
     const percent = percentUsed(used, p.budget)
-    return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+actions('project',p)+'</div>'+
+    const status = budgetStatus(percent)
+    const badge = status==='ok' ? '' : '<span class="badge '+status+'">'+(status==='alerta' ? '⚠ Cerca del límite' : '⛔ Presupuesto excedido')+'</span>'
+    return '<article class="'+status+'" style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+badge+actions('project',p)+'</div>'+
       '<div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div>'+
       '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'

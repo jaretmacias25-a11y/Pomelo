@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {percentUsed} from './horas.js'
+import {percentUsed, budgetStatus} from './horas.js'
 import {validate, example} from './server/domain.mjs'
 
 test('El porcentaje usado compara los minutos registrados con el presupuesto en horas', () => {
@@ -19,4 +19,12 @@ test('Una sesión debe pertenecer a un proyecto existente y durar entre 1 y 1440
   const largo = structuredClone(example)
   largo.sessions[0].minutes = 1441
   assert.match(validate(largo), /duración/)
+})
+
+test('El estado del presupuesto avisa desde el 80 % y marca como excedido al pasar el 100 %', () => {
+  assert.equal(budgetStatus(0), 'ok')
+  assert.equal(budgetStatus(79), 'ok')
+  assert.equal(budgetStatus(80), 'alerta')
+  assert.equal(budgetStatus(100), 'alerta')
+  assert.equal(budgetStatus(101), 'excedido')
 })
